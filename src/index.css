@@ -1,0 +1,314 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+  background: linear-gradient(135deg, #c6c8d1 50%, #554f5b 100%);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* Animasi fade-in global */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 2rem;
+  padding: 2rem;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+h1::before {
+  content: "💰";
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #0f172a;
+  border-left: 5px solid #3b82f6;
+  padding-left: 12px;
+}
+
+/* Grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Card dengan hover scale & shadow */
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Form elements */
+.form-group {
+  margin-bottom: 1rem;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #334155;
+  font-size: 0.85rem;
+}
+input, select, button {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.6rem;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}
+button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+button:hover {
+  background: #2563eb;
+  transform: scale(1.01);
+}
+button:active {
+  transform: scale(0.98);
+}
+
+/* Tombol grup */
+.btn-group {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.btn-active-green {
+  background: #10b981 !important;
+  color: white !important;
+}
+.btn-active-red {
+  background: #ef4444 !important;
+  color: white !important;
+}
+.btn-inactive {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+.btn-submit, .btn-secondary, .btn-success, .btn-export-excel, .btn-export-pdf {
+  margin-top: 0.5rem;
+}
+.btn-secondary { background: #6c757d; }
+.btn-success { background: #28a745; }
+.btn-export-excel { background: #10b981; }
+.btn-export-pdf { background: #3b82f6; }
+
+/* Summary cards */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.summary-item {
+  background: linear-gradient(145deg, #ffffff, #f8fafc);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s;
+}
+.summary-item h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.summary-item p {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 0.3rem;
+}
+.income { color: #10b981; }
+.expense { color: #ef4444; }
+.balance { color: #3b82f6; }
+
+/* Transaksi list dengan slide-in */
+.transaction-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.slide-in {
+  animation: slideInLeft 0.3s ease forwards;
+}
+.transaction-item {
+  background: #f8fafc;
+  border-radius: 0.8rem;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 6px solid;
+  transition: background 0.2s;
+}
+.transaction-item:hover {
+  background: #f1f5f9;
+}
+.transaction-income { border-left-color: #10b981; }
+.transaction-expense { border-left-color: #ef4444; }
+.transaction-amount {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.transaction-meta {
+  font-size: 12px;
+  color: #666;
+}
+.edit-mode {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.action-buttons {
+  display: flex;
+  gap: 4px;
+}
+.edit-btn, .delete-btn, .save-btn, .cancel-btn {
+  width: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.edit-btn { background: #e2e8f0; color: #1e293b; }
+.delete-btn { background: #fee2e2; color: #dc2626; }
+.save-btn { background: #10b981; }
+.cancel-btn { background: #9ca3af; }
+
+/* Progress bar + pulse animasi */
+.progress-wrapper {
+  margin-top: 1rem;
+}
+.progress-bar {
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 1.2rem;
+  overflow: hidden;
+  margin: 0.8rem 0;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.pulse {
+  animation: pulse 0.6s ease-out;
+}
+.success-message {
+  color: #10b981;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Chart container */
+.chart-container {
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+
+/* Export & footer */
+.export-section {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.export-section button {
+  width: auto;
+  padding: 10px 28px;
+  font-weight: bold;
+}
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.8rem;
+  color: #475569;
+}
+.empty-state {
+  text-align: center;
+  color: gray;
+  padding: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .container {
+    padding: 1rem;
+  }
+}
